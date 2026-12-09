@@ -1,10 +1,144 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportShop · Catálogo</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+          crossorigin="anonymous">
+    <link rel="stylesheet" th:href="@{/css/userhome.css}" />
+
 </head>
+
 <body>
-<p>Hello, we are here</p>
+
+<nav class="navbar md:navbar-expand bg-1" data-bs-theme="dark">
+    <div class="container-fluid">
+
+        <!-- Logo -->
+        <a class="navbar-brand" th:href="@{/user/home}">
+            <img th:src="@{/imagenes/logo.jpg}" alt="SportShop Logo">
+        </a>
+
+        <!-- Botón para móviles -->
+        <button
+                class="btn-icon navbar-toggler"
+                type="button"
+                data-bs-toggle="drawer"
+                data-bs-target="#navbarDarkDrawer"
+                aria-controls="navbarDarkDrawer"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+        </button>
+
+        <dialog class="drawer drawer-end" id="navbarDarkDrawer" aria-labelledby="navbarDarkDrawerLabel">
+
+            <div class="drawer-header">
+                <h5 class="drawer-title" id="navbarDarkDrawerLabel">Menú</h5>
+                <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="drawer"
+                        aria-label="Close">
+                </button>
+            </div>
+
+            <div class="drawer-body mb-2 md:mb-0">
+
+                <ul class="nav navbar-nav ms-auto align-items-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/cart">
+                            🛒 Carrito
+                        </a>
+                    </li>
+
+                    <li class="nav-item ms-4">
+
+
+                                         <span class="avatar theme-danger"
+                                               data-bs-toggle="menu"
+                                               data-bs-placement="top-end md:right-start xl:bottom-start"
+                                               aria-expanded="false" th:text="${#strings.toUpperCase(
+                 #strings.substring(user.name, 0, 1) +
+                 #strings.substring(user.lastname, 0, 1)
+               )}"></span>
+
+
+
+                        <div class="menu">
+
+                            <div class="px-3 py-2">
+                                <strong>Bienvenido <span th:text="${user.name}"></span></strong>
+                            </div>
+
+                            <hr class="menu-divider">
+
+                            <a class="menu-item" href="/profile">
+                                Historial Pedidos
+                            </a>
+
+                            <form th:action="@{/logout}" method="post">
+                                <button class="menu-item" type="submit">
+                                    Cerrar sesión
+                                </button>
+                            </form>
+
+
+                        </div>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </dialog>
+
+    </div>
+</nav>
+
+<main class="page-wrap">
+
+    <h1 class="catalog-title">Accesorios Deportivos</h1>
+    <p class="catalog-subtitle">Encuentra el equipo que necesitas para tu próximo entrenamiento.</p>
+
+    <div class="product-grid">
+
+
+            <article class="product-card" th:each="prod : ${products}" th:data-sku="${prod.sku}">
+                <div class="thumb">
+                    <img th:src="${prod.thumbnailUrl}" alt="Imagen inventario">
+                </div>
+                <div class="body">
+                    <h2 class="title" th:text="${prod.name}">Balón de Fútbol Americano</h2>
+                    <p class="desc" th:text="${prod.description}">Balón clásico utilizado en partidos de fútbol americano.</p>
+                </div>
+                <div class="meta">
+                    <span class="price"><small>$</small><span th:text="${prod.price}">19.99</span></span>
+                    <span class="stock">Stock: <span th:text="${prod.stock}"></span></span>
+                </div>
+                <div class="actions">
+                    <a href="#" class="btn-add">🛒 Agregar al carrito</a>
+                </div>
+            </article>
+
+
+
+
+
+
+    </div>
+</main>
+
+<script type="module"
+        src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+        crossorigin="anonymous"></script>
 </body>
+
 </html>

@@ -21,15 +21,6 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public void testUser(String username) {
-
-        userRepository.findByUsername(username)
-                .ifPresent(user -> {
-                    System.out.println("Username: " + user.getUsername());
-                    System.out.println("Password: " + user.getPassword());
-                });
-    }
-
     public Optional<User> authenticate(String username) {
         if (username == null || username.trim().isEmpty()) {
             return Optional.empty();

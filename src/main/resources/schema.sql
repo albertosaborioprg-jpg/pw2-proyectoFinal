@@ -12,3 +12,16 @@ CREATE TABLE IF NOT EXISTS users (
     UNIQUE KEY uq_users_username (username),
     UNIQUE KEY uq_users_email (email)
     );
+
+CREATE TABLE IF NOT EXISTS products (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    sku VARCHAR(64) NOT NULL,
+    description TEXT,
+    image_url VARCHAR(500),
+    price DECIMAL(10,2) NOT NULL,
+    stock INT NOT NULL DEFAULT 0,
+    thumbnail_url VARCHAR(500),
+    dimensions JSON,
+    UNIQUE KEY uq_sku (sku)
+    );

@@ -19,10 +19,10 @@ import java.util.List;
 public class User implements UserDetails { // Un objeto User de mi aplicación también puede ser tratado como un usuario de seguridad
     @Id
     private Long id;
-
-    @Column
     private String username;
     private String name;
+    @Column("last_name")
+    private String lastname;
     private String email;
     private String password;
     private Type type;
