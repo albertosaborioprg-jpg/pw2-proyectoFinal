@@ -15,27 +15,41 @@
 
 <div class="container d-flex justify-content-center align-items-center vh-100">
 
-    <div class="card card-row" style="max-width: 900px; height:500px;">
-        <div class="card-body">
+    <div class="card d-flex flex-row overflow-hidden" style="max-width: 900px; height:500px;">
+        <div class="card-body w-75">
             <h4 class="card-title">Iniciar sesion</h4>
-            <form th:action="@{/login}" method="post">
-                <div class="mb-3">
-                    <label for="username" class="form-label">Email address</label>
-                    <input type="text" class="form-control" id="username" name="username" aria-describedby="emailHelp"
-                           required>
+            <form th:action="@{/login}" method="post" class="d-flex flex-column flex-grow-1">
+                <fieldset>
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Email address</label>
+                        <input type="text" class="form-control" id="username" name="username" aria-describedby="emailHelp"
+                               required>
+                    </div>
+
+
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+
+                    </div>
+                </fieldset>
+
+                <div th:if="${param.error}"
+                     class="alert theme-danger" role="alert">
+                    <p>Usuario o contraseña incorrectos</p>
                 </div>
 
-                <div class="mb-3">
-                    <label for="password" class="form-label">Password</label>
-                    <input type="password" class="form-control" id="password" name="password" required>
 
-                </div>
-
-                <button type="submit" id="btn-login" class="btn-solid theme-primary">Acceder</button>
-                <button type="button" id="btn-register" class="btn-solid theme-primary">Registrarse</button>
+                <button type="submit" id="btn-login" class="btn-solid theme-primary btn-lg w-100 mt-auto">Acceder</button>
             </form>
+
         </div>
-        <img th:src="@{/imagenes/logIn.jpg}" class="card-img-end" alt="...">
+        <div class="w-25">
+            <img th:src="@{/imagenes/logIn.jpg}" class="w-100 h-100 object-fit-cover" alt="...">
+        </div>
+
+
     </div>
 
 
