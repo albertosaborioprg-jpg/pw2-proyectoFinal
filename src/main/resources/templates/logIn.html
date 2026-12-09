@@ -21,7 +21,7 @@
             <form th:action="@{/login}" method="post">
                 <div class="mb-3">
                     <label for="username" class="form-label">Email address</label>
-                    <input type="email" class="form-control" id="username" name="username" aria-describedby="emailHelp"
+                    <input type="text" class="form-control" id="username" name="username" aria-describedby="emailHelp"
                            required>
                 </div>
 
@@ -35,7 +35,7 @@
                 <button type="button" id="btn-register" class="btn-solid theme-primary">Registrarse</button>
             </form>
         </div>
-        <img th:src="@{imagenes/logIn.jpg}" class="card-img-end" alt="...">
+        <img th:src="@{/imagenes/logIn.jpg}" class="card-img-end" alt="...">
     </div>
 
 
