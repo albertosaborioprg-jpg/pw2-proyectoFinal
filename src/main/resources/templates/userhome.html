@@ -10,97 +10,19 @@
           rel="stylesheet"
           integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
           crossorigin="anonymous">
-    <link rel="stylesheet" th:href="@{/css/userhome.css}" />
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+    <script th:src="@{/js/userhome.js}" defer></script>
 
 </head>
 
 <body>
 
-<nav class="navbar md:navbar-expand bg-1" data-bs-theme="dark">
-    <div class="container-fluid">
-
-        <!-- Logo -->
-        <a class="navbar-brand" th:href="@{/user/home}">
-            <img th:src="@{/imagenes/logo.jpg}" alt="SportShop Logo">
-        </a>
-
-        <!-- Botón para móviles -->
-        <button
-                class="btn-icon navbar-toggler"
-                type="button"
-                data-bs-toggle="drawer"
-                data-bs-target="#navbarDarkDrawer"
-                aria-controls="navbarDarkDrawer"
-                aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon" aria-hidden="true"></span>
-        </button>
-
-        <dialog class="drawer drawer-end" id="navbarDarkDrawer" aria-labelledby="navbarDarkDrawerLabel">
-
-            <div class="drawer-header">
-                <h5 class="drawer-title" id="navbarDarkDrawerLabel">Menú</h5>
-                <button
-                        type="button"
-                        class="btn-close"
-                        data-bs-dismiss="drawer"
-                        aria-label="Close">
-                </button>
-            </div>
-
-            <div class="drawer-body mb-2 md:mb-0">
-
-                <ul class="nav navbar-nav ms-auto align-items-center">
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="/cart">
-                            🛒 Carrito
-                        </a>
-                    </li>
-
-                    <li class="nav-item ms-4">
+<div th:replace="fragments/navbar"></div>
 
 
-                                         <span class="avatar theme-danger"
-                                               data-bs-toggle="menu"
-                                               data-bs-placement="top-end md:right-start xl:bottom-start"
-                                               aria-expanded="false" th:text="${#strings.toUpperCase(
-                 #strings.substring(user.name, 0, 1) +
-                 #strings.substring(user.lastname, 0, 1)
-               )}"></span>
-
-
-
-                        <div class="menu">
-
-                            <div class="px-3 py-2">
-                                <strong>Bienvenido <span th:text="${user.name}"></span></strong>
-                            </div>
-
-                            <hr class="menu-divider">
-
-                            <a class="menu-item" href="/profile">
-                                Historial Pedidos
-                            </a>
-
-                            <form th:action="@{/logout}" method="post">
-                                <button class="menu-item" type="submit">
-                                    Cerrar sesión
-                                </button>
-                            </form>
-
-
-                        </div>
-
-                    </li>
-
-                </ul>
-
-            </div>
-
-        </dialog>
-
-    </div>
-</nav>
 
 <main class="page-wrap">
 
@@ -110,22 +32,60 @@
     <div class="product-grid">
 
 
-            <article class="product-card" th:each="prod : ${products}" th:data-sku="${prod.sku}">
-                <div class="thumb">
-                    <img th:src="${prod.thumbnailUrl}" alt="Imagen inventario">
-                </div>
-                <div class="body">
-                    <h2 class="title" th:text="${prod.name}">Balón de Fútbol Americano</h2>
-                    <p class="desc" th:text="${prod.description}">Balón clásico utilizado en partidos de fútbol americano.</p>
-                </div>
-                <div class="meta">
-                    <span class="price"><small>$</small><span th:text="${prod.price}">19.99</span></span>
-                    <span class="stock">Stock: <span th:text="${prod.stock}"></span></span>
-                </div>
-                <div class="actions">
-                    <a href="#" class="btn-add">🛒 Agregar al carrito</a>
-                </div>
-            </article>
+        <article class="product-card" th:each="prod : ${products}">
+            <div class="thumb">
+                <img th:src="${prod.thumbnailUrl}" alt="Imagen inventario">
+            </div>
+            <div class="body">
+                <h2 class="title" th:text="${prod.name}">Balón de Fútbol Americano</h2>
+                <p class="desc" th:text="${prod.description}">Balón clásico utilizado en partidos de fútbol americano.</p>
+            </div>
+            <div class="meta">
+                <span class="price"><small>$</small><span th:text="${prod.price}">19.99</span></span>
+                <span class="stock">Stock: <span th:text="${prod.stock}"></span></span>
+            </div>
+            <div class="actions">
+                <button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" th:data-bs-target="'#' + ${prod.id}">🛒 Agregar al carrito</button>
+
+                <dialog class="dialog dialog-slide-down" th:id="${prod.id}" th:aria-labelledby="'Label_' + ${prod.id}">
+                    <div class="dialog-header">
+                        <h1 class="dialog-title" th:id="'Label_' + ${prod.id}" th:text="${prod.name}"></h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+                    </div>
+
+                    <div class="dialog-body">
+                        <img th:src="${prod.imageUrl}" alt="Imagen inventario">
+                        <p th:text="'Descripción: ' + ${prod.description}"></p>
+                        <p th:text="'SKU: ' + ${prod.sku}"></p>
+                        <p th:text="'Stock: ' + ${prod.stock}"></p>
+                        <p th:text="'Precio: $' + ${prod.price}"></p>
+                    </div>
+
+                        <form th:action="@{/cart/add}" method="post">
+                            <input type="hidden" name="productId" th:value="${prod.id}">
+                    <div class="dialog-footer d-flex align-items-center gap-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="fw-bold">Cantidad:</span>
+                                <div class="input-group" style="width: 130px;">
+                                    <button class="btn btn-outline-secondary btn-restar" type="button">-</button>
+                                    <input type="number" name="quantity" class="form-control text-center input-contador" value="1" min="1" th:max="${prod.stock}">
+                                    <button class="btn btn-outline-secondary btn-sumar" type="button">+</button>
+                                </div>
+                            </div>
+
+                            <div class="ms-auto d-flex gap-2">
+                                <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Cancelar</button>
+                                <button type="submit" class="btn-solid theme-primary">🛒 Agregar al carrito</button>
+                            </div>
+
+                    </div>
+                        </form>
+                </dialog>
+            </div>
+        </article>
+
+
+
 
 
 
@@ -133,8 +93,41 @@
 
 
     </div>
+    <div th:if="${hasCartItems}"
+         class="toast-container position-fixed top-50 translate-middle-y end-0 p-3"
+         style="z-index: 1055;">
+
+        <div id="cartToast"
+             class="toast align-items-center text-bg-danger border-0 shadow-lg rounded-3"
+             role="alert" aria-live="assertive" aria-atomic="true"
+             data-bs-autohide="true" data-bs-delay="5000">
+
+            <div class="d-flex p-1">
+                <!-- Icono más grande para llamar la atención -->
+                <form th:action="@{/user/cart}" method="get">
+                <div class="toast-body fs-5 d-flex align-items-center gap-2">
+                    <button type="submit" class="btn-solid theme-danger">
+                        <span class="fs-3">🛒</span>
+                        <span>
+                            <strong class="d-block">¡Tienes productos!</strong>
+                            <span class="fs-6">Revisa tu carrito antes de salir.</span>
+                        </span>
+
+                    </button>
+
+                </div>
+                </form>
+
+                <!-- Botón de cerrar mejor posicionado -->
+                <button type="button" class="btn-close btn-close-white me-2 m-auto"
+                        data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
 </main>
 
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script type="module"
         src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"

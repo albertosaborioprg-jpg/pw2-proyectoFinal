@@ -26,6 +26,7 @@ public class User implements UserDetails { // Un objeto User de mi aplicación t
     private String email;
     private String password;
     private Type type;
+    @Column("created_at")
     private LocalDateTime createdAt;
 
 

@@ -8,7 +8,6 @@ CREATE TABLE IF NOT EXISTS users (
     telephone VARCHAR(20),
     type VARCHAR(50) NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
     UNIQUE KEY uq_users_username (username),
     UNIQUE KEY uq_users_email (email)
     );
@@ -24,4 +23,15 @@ CREATE TABLE IF NOT EXISTS products (
     thumbnail_url VARCHAR(500),
     dimensions JSON,
     UNIQUE KEY uq_sku (sku)
+    );
+
+CREATE TABLE IF NOT EXISTS cart (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT NOT NULL,
+  product_id BIGINT NOT NULL,
+  quantity INT NOT NULL DEFAULT 1,
+  added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_cart_user FOREIGN KEY (user_id) REFERENCES users(id),
+    CONSTRAINT fk_cart_product FOREIGN KEY (product_id) REFERENCES products(id),
+    CONSTRAINT uq_cart_user_product UNIQUE (user_id, product_id)
     );
