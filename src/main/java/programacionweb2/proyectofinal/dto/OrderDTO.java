@@ -1,4 +1,4 @@
-package programacionweb2.proyectofinal.service.external.dto;
+package programacionweb2.proyectofinal.dto;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;

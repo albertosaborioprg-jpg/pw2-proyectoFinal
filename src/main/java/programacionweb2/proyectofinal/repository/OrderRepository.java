@@ -4,7 +4,7 @@ import org.springframework.data.jdbc.repository.query.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 import programacionweb2.proyectofinal.data.Order;
-import programacionweb2.proyectofinal.service.external.dto.OrderHistoryRowDTO;
+import programacionweb2.proyectofinal.dto.OrderHistoryRowDTO;
 
 import java.util.List;
 

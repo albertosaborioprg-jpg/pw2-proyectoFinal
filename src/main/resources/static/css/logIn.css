@@ -1,44 +1,71 @@
-/* Fondo */
+/* =========================================
+   1. BASE Y FONDO
+   ========================================= */
 body {
-    background: linear-gradient(
-            135deg,
-            #1e3a8a,
-            #2563eb,
-            #60a5fa
-    );
+    background: linear-gradient(135deg, #1e3a8a, #2563eb, #60a5fa);
     min-height: 100vh;
     font-family: "Segoe UI", sans-serif;
 }
 
-/* Tarjeta */
+fieldset {
+    max-width: 400px;
+    width: 100%;
+    margin: auto;
+}
+
+#btn-login {
+    margin-top: auto;
+}
+
+/* =========================================
+   2. TARJETA Y CONTENEDOR
+   ========================================= */
 .login-card {
-    max-width: 500px;
+    width: 50%;
+    max-width: 900px;
+    height: 520px;
     border: none;
     border-radius: 24px;
     box-shadow: 0 20px 50px rgba(0,0,0,.2);
     overflow: hidden;
 }
 
-/* Contenido */
 .card-body {
     padding: 3rem;
 }
 
-/* Título */
-.card-title {
+/* =========================================
+   3. TÍTULOS
+   ========================================= */
+.login-title {
     text-align: center;
-    font-weight: 700;
-    color: #1e293b;
-    margin-bottom: 3rem;
+    margin-bottom: 2rem;
 }
 
-/* Labels */
+.login-brand {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1e3a8a;
+    letter-spacing: -.02em;
+    margin: 0 0 .35rem;
+    line-height: 1.1;
+}
+
+.login-subtitle {
+    color: #64748b;
+    font-size: .95rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* =========================================
+   4. FORMULARIO (INPUTS)
+   ========================================= */
 .form-label {
     font-weight: 600;
     color: #475569;
 }
 
-/* Inputs */
 .form-control {
     border-radius: 12px;
     padding: 12px;
@@ -51,24 +78,62 @@ body {
     box-shadow: 0 0 15px rgba(37,99,235,.2);
 }
 
-/* Botón Acceder */
-.btn-login {
+/* =========================================
+   5. ALERTAS DE ERROR
+   ========================================= */
+.alert-wrapper {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0;
+}
+
+.alert.theme-danger {
+    margin-bottom: 0;
     width: 100%;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    color: #991b1b;
+    border-radius: 10px;
+    padding: 8px 15px;
+    font-size: 0.85rem;
+}
+
+.alert.theme-danger p {
+    margin: 0;
+    text-align: center;
+}
+
+/* =========================================
+   6. BOTONES
+   ========================================= */
+.btn-solid.theme-primary {
+    background: linear-gradient(90deg, #f97316, #fb923c);
     border: none;
-    border-radius: 12px;
+}
+
+.btn-solid.theme-primary:hover {
+    background: linear-gradient(90deg, #ea580c, #f97316);
+    box-shadow: 0 10px 20px rgba(249, 115, 22, 0.3);
+}
+
+/* Agrupamos las propiedades compartidas de ambos botones */
+.btn-login,
+.btn-register {
+    width: 100%;
     padding: 12px;
-    margin-top: 10px;
-
-    background: linear-gradient(
-            90deg,
-            #2563eb,
-            #3b82f6
-    );
-
-    color: white;
+    border-radius: 12px;
     font-weight: 600;
-
     transition: all .3s ease;
+}
+
+.btn-login {
+    border: none;
+    margin-top: 10px;
+    background: linear-gradient(90deg, #2563eb, #3b82f6);
+    color: white;
 }
 
 .btn-login:hover {
@@ -76,21 +141,11 @@ body {
     box-shadow: 0 10px 20px rgba(37,99,235,.3);
 }
 
-/* Botón Registrarse */
 .btn-register {
-    width: 100%;
     margin-top: 12px;
-    padding: 12px;
-
-    border-radius: 12px;
     border: 2px solid #2563eb;
-
     background: transparent;
     color: #2563eb;
-
-    font-weight: 600;
-
-    transition: all .3s ease;
 }
 
 .btn-register:hover {
@@ -98,25 +153,30 @@ body {
     color: white;
 }
 
-/* Responsive */
+/* =========================================
+   7. IMAGEN Y OVERLAY
+   ========================================= */
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 15%);
+    pointer-events: none;
+}
+
+/* =========================================
+   8. RESPONSIVE
+   ========================================= */
 @media (max-width: 768px) {
     .login-card {
         width: 95% !important;
     }
 
     .card-body {
-        padding: 3rem;
+        /* padding: 3rem; <- Eliminado porque ya se hereda de la regla base */
         display: flex;
         flex-direction: column;
     }
-}
-
-fieldset{
-    max-width: 400px;
-    width: 100%;
-    margin: auto;
-}
-
-#btn-login{
-    margin-top: auto;
 }

@@ -2,9 +2,9 @@ package programacionweb2.proyectofinal.service;
 
 import org.springframework.stereotype.Service;
 import programacionweb2.proyectofinal.repository.OrderRepository;
-import programacionweb2.proyectofinal.service.external.dto.OrderDTO;
-import programacionweb2.proyectofinal.service.external.dto.OrderHistoryRowDTO;
-import programacionweb2.proyectofinal.service.external.dto.OrderItemDTO;
+import programacionweb2.proyectofinal.dto.OrderDTO;
+import programacionweb2.proyectofinal.dto.OrderHistoryRowDTO;
+import programacionweb2.proyectofinal.dto.OrderItemDTO;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;

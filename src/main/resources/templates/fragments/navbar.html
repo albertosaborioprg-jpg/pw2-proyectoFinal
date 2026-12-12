@@ -1,9 +1,11 @@
 <nav class="navbar md:navbar-expand bg-1 sticky-top" data-bs-theme="dark">
     <div class="container-fluid">
 
-        <!-- Logo -->
-        <a class="navbar-brand" th:href="@{/user/home}">
+        <!-- Logo + Nombre de la tienda -->
+        <a class="navbar-brand d-inline-flex align-items-center gap-2"
+           th:href="@{/user/home}">
             <img th:src="@{/imagenes/logo.jpg}" alt="SportShop Logo">
+            <span class="navbar-brand-text">SportShop</span>
         </a>
 
         <!-- Botón para móviles -->
@@ -33,12 +35,35 @@
 
                 <ul class="nav navbar-nav ms-auto d-flex flex-row align-items-center gap-5">
 
+                    <!-- Botón Productos -->
+                    <li class="nav-item">
+                        <form th:action="@{/user/home}" method="get">
+                            <button type="submit"
+                                    class="d-inline-flex align-items-center gap-2 bg-transparent border-0">
+                                🏠
+                                <span>Productos</span>
+                            </button>
+                        </form>
+                    </li>
+
+                    <!-- Botón: Mis Pedidos -->
+                    <li class="nav-item">
+                        <form th:action="@{/user/history}" method="get">
+                            <button type="submit"
+                                    class="d-inline-flex align-items-center gap-2 bg-transparent border-0">
+                                📦
+                                <span>Mis Pedidos</span>
+                            </button>
+                        </form>
+                    </li>
+
+                    <!-- Botón: Mi Carrito -->
                     <li class="nav-item">
                         <form th:action="@{/user/cart}" method="get">
                             <button type="submit"
                                     class="d-inline-flex align-items-center gap-2"
                                     th:classappend="${hasCartItems} ? 'btn-solid theme-danger' : 'bg-transparent border-0'"
-                                    th:disabled="${!hasCartItems}">
+                                    >
 
                                 🛒
                                 <span th:text="${hasCartItems} ? 'Mi Carrito: ¡Tiene productos!' : 'Mi carrito: está vacío'">
@@ -46,21 +71,18 @@
                             </span>
                             </button>
                         </form>
-
                     </li>
 
+                    <!-- Avatar con menú desplegable -->
                     <li class="nav-item">
 
-
-                                         <span class="avatar"
-                                               data-bs-toggle="menu"
-                                               data-bs-placement="top-end md:right-start xl:bottom-start"
-                                               aria-expanded="false" th:text="${#strings.toUpperCase(
+                        <span class="avatar"
+                              data-bs-toggle="menu"
+                              data-bs-placement="top-end md:right-start xl:bottom-start"
+                              aria-expanded="false" th:text="${#strings.toUpperCase(
                  #strings.substring(user.name, 0, 1) +
                  #strings.substring(user.lastname, 0, 1)
                )}"></span>
-
-
 
                         <div class="menu">
 
@@ -70,9 +92,21 @@
 
                             <hr class="menu-divider">
 
+                            <form th:action="@{/user/home}" method="get">
+                                <button class="menu-item" type="submit">
+                                    🏠 Menú de Productos
+                                </button>
+                            </form>
+
+                            <form th:action="@{/user/cart}" method="get">
+                                <button class="menu-item" type="submit">
+                                    🛒 Mi Carrito
+                                </button>
+                            </form>
+
                             <form th:action="@{/user/history}" method="get">
                                 <button class="menu-item" type="submit">
-                                    Historial Pedidos
+                                    📦 Historial Pedidos
                                 </button>
                             </form>
 
@@ -81,7 +115,6 @@
                                     Cerrar sesión
                                 </button>
                             </form>
-
 
                         </div>
 

@@ -6,7 +6,7 @@ import programacionweb2.proyectofinal.data.Cart;
 import programacionweb2.proyectofinal.data.Order;
 import programacionweb2.proyectofinal.data.OrderDetails;
 import programacionweb2.proyectofinal.data.Product;
-import programacionweb2.proyectofinal.exception.OrderException;
+import programacionweb2.proyectofinal.exception.CheckOutException;
 import programacionweb2.proyectofinal.repository.CartRepository;
 import programacionweb2.proyectofinal.repository.OrderDetailsRepository;
 import programacionweb2.proyectofinal.repository.OrderRepository;
@@ -36,17 +36,17 @@ public class CheckOutService {
         // ---------- 1. Leer carrito ----------
         List<Cart> items = cartRepository.findByUserId(userId);
         if (items.isEmpty()) {
-            throw new OrderException("Tu carrito está vacío.");
+            throw new CheckOutException("Tu carrito está vacío.");
         }
 
         // ---------- 2. Validar stock de TODOS ----------
         for (Cart ci : items) {
             Product p = productRepository.findById(ci.getProductId())
-                    .orElseThrow(() -> new OrderException(
+                    .orElseThrow(() -> new CheckOutException(
                             "Producto no encontrado (id " + ci.getProductId() + ")."));
 
             if (p.getStock() < ci.getQuantity()) {
-                throw new OrderException(
+                throw new CheckOutException(
                         "Stock insuficiente para '" + p.getName() + "'. " +
                                 "Disponible: " + p.getStock() +
                                 ", solicitado: " + ci.getQuantity() + ". Borra el producto de tu carrito o vuelve al menu principal para corregir la cantidad solicitada.");
@@ -65,6 +65,12 @@ public class CheckOutService {
         order = orderRepository.save(order);
 
         for (Cart ci : items) {
+
+            int affected = productRepository.decrementStock(ci.getProductId(), ci.getQuantity());
+            if (affected == 0) {
+                throw new CheckOutException(
+                        "El stock de un producto cambió mientras procesábamos tu pedido. Intenta de nuevo.");
+            }
 
             Product p = productRepository.findById(ci.getProductId()).orElseThrow();
 

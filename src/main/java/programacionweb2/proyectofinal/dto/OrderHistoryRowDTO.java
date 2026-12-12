@@ -1,4 +1,4 @@
-package programacionweb2.proyectofinal.service.external.dto;
+package programacionweb2.proyectofinal.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

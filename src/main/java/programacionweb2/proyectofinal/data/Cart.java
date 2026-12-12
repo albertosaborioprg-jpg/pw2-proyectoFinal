@@ -20,12 +20,4 @@ public class Cart {
     private Integer quantity;
     @Column("added_at")
     private LocalDateTime addedAt;
-
-    public record CartItemDTO(
-            Long productId,
-            String productName,
-            String imageUrl,
-            Double price,
-            Integer quantity
-    ) {}
 }
