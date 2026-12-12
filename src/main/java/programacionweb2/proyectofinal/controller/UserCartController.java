@@ -6,20 +6,24 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import programacionweb2.proyectofinal.data.Cart;
 import programacionweb2.proyectofinal.data.User;
+import programacionweb2.proyectofinal.exception.OrderException;
 import programacionweb2.proyectofinal.service.CartService;
+import programacionweb2.proyectofinal.service.CheckOutService;
 
 import java.util.List;
-import java.util.Map;
 
 @Controller
 public class UserCartController {
 
     private final CartService cartService;
+    private final CheckOutService checkOutService;
 
-    public UserCartController(CartService cartService){
+    public UserCartController(CartService cartService, CheckOutService checkOutService){
         this.cartService=cartService;
+        this.checkOutService = checkOutService;
     }
 
     @GetMapping("user/cart")
@@ -51,5 +55,18 @@ public class UserCartController {
 
         cartService.removeProductFromCart(productId, user.getId());
         return "redirect:/user/cart";
+    }
+
+    @PostMapping("/cart/checkout")
+    public String checkout(@AuthenticationPrincipal User user, RedirectAttributes ra) {
+
+        try {
+            checkOutService.processCheckOut(user.getId(), user.getAddress());
+            ra.addFlashAttribute("success", "¡Pedido procesado con éxito!");
+            return "redirect:/user/cart";
+        } catch (OrderException e) {
+            ra.addFlashAttribute("error", e.getMessage());
+            return "redirect:/user/cart";
+        }
     }
 }

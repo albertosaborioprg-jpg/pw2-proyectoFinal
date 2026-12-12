@@ -1,5 +1,6 @@
 package programacionweb2.proyectofinal.data;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Column;
@@ -24,7 +25,10 @@ public class User implements UserDetails { // Un objeto User de mi aplicación t
     @Column("last_name")
     private String lastname;
     private String email;
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
+    private String telephone;
+    private String address;
     private Type type;
     @Column("created_at")
     private LocalDateTime createdAt;

@@ -103,7 +103,15 @@
                     <span th:text="'$' + ${#numbers.formatDecimal(total, 1, 2)}">$0.00</span>
                 </div>
 
-                <form th:action="@{/user/checkout}" method="post">
+                <div class="mb-3 mt-3">
+                    <span class="fw-bold small d-block mb-1">📍 Dirección de envío</span>
+                    <div class="shipping-address-box"
+                         th:text="${user.address}">
+                        Sin dirección registrada
+                    </div>
+                </div>
+
+                <form th:action="@{/cart/checkout}" method="post">
                     <button type="submit" class="cart-checkout-btn">
                         Procesar Pedido 🚀
                     </button>
@@ -114,6 +122,29 @@
                 </div>
             </div>
         </div>
+    </div>
+    <div th:if="${success}" class="cart-alert cart-alert-success" role="alert">
+        <div class="cart-alert-icon">✅</div>
+        <div class="cart-alert-content">
+            <strong class="cart-alert-title">¡Pedido procesado!</strong>
+            <p class="cart-alert-message" th:text="${success}">Éxito</p>
+            <p class="cart-alert-message">Si quieres ver detalles del pedido y su progreso, visita el historial de pedidos.</p>
+        </div>
+        <button type="button"
+                class="cart-alert-close"
+                onclick="this.closest('.cart-alert').remove()"
+                aria-label="Cerrar">×</button>
+    </div>
+    <div th:if="${error}" class="cart-alert cart-alert-danger" role="alert">
+        <div class="cart-alert-icon">⚠️</div>
+        <div class="cart-alert-content">
+            <strong class="cart-alert-title">No se pudo procesar el pedido</strong>
+            <p class="cart-alert-message" th:text="${error}">Mensaje de error</p>
+        </div>
+        <button type="button"
+                class="cart-alert-close"
+                onclick="this.closest('.cart-alert').remove()"
+                aria-label="Cerrar">×</button>
     </div>
 </main>
 

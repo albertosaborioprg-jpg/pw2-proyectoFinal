@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Pedidos - SportShop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+          crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+
+<div th:replace="fragments/navbar"></div>
+
+<main class="page-wrap">
+
+    <!-- Encabezado -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="catalog-title">📦 Mis Pedidos</h1>
+            <p class="catalog-subtitle mb-0">Historial de tus compras en SportShop.</p>
+        </div>
+        <a th:href="@{/user/home}" class="btn btn-outline-secondary btn-sm">← Seguir Comprando</a>
+    </div>
+
+    <!-- Estado vacío -->
+    <div th:if="${#lists.isEmpty(orders)}" class="cart-empty-state">
+        <div class="cart-empty-icon">📦</div>
+        <h4>Aún no tienes pedidos</h4>
+        <p>Cuando realices tu primera compra, aparecerá aquí.</p>
+        <a th:href="@{/user/home}" class="btn-add"
+           style="display: inline-flex; width: auto;">Ver Productos</a>
+    </div>
+
+    <!-- Lista de pedidos -->
+    <div th:unless="${#lists.isEmpty(orders)}" class="orders-list">
+
+        <article class="order-card" th:each="order : ${orders}">
+
+            <!-- Encabezado del pedido -->
+            <header class="order-card-header">
+                <div class="order-card-meta">
+                    <span class="order-card-id"
+                          th:text="'Pedido #' + ${order.orderId}">Pedido #1</span>
+                    <span class="order-card-date"
+                          th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}">
+                        01/01/2026 10:00
+                    </span>
+                </div>
+                <span class="order-status"
+                      th:classappend="'order-status-' + ${#strings.toLowerCase(order.status)}"
+                      th:text="${order.status}">NUEVO</span>
+            </header>
+
+            <!-- Items del pedido -->
+            <div class="order-card-body">
+                <div class="order-item-row" th:each="item : ${order.items}">
+
+                    <img th:src="${item.thumbnailUrl}"
+                         th:alt="${item.productName}"
+                         class="order-item-img">
+
+                    <div class="order-item-info">
+                        <h5 class="order-item-title" th:text="${item.productName}">Nombre</h5>
+                        <span class="order-item-qty"
+                              th:text="'Cantidad: ' + ${item.quantity}">Cantidad: 1</span>
+                    </div>
+
+                    <div class="order-item-price">
+                        <span th:text="'$' + ${#numbers.formatDecimal(item.unitPrice, 1, 2)}">$0.00</span>
+                    </div>
+
+                    <div class="order-item-subtotal"
+                         th:text="'$' + ${#numbers.formatDecimal(item.unitPrice * item.quantity, 1, 2)}">
+                        $0.00
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Pie: dirección + total -->
+            <footer class="order-card-footer">
+                <div class="order-card-address">
+                    <span class="order-address-label">📍 Enviado a:</span>
+                    <span class="order-address-value" th:text="${order.shippingAddress}">San José</span>
+                </div>
+                <div class="order-card-total">
+                    <span>Total:</span>
+                    <span class="order-total-value"
+                          th:with="total=${#aggregates.sum(order.items.![unitPrice * quantity])}"
+                          th:text="'$' + ${#numbers.formatDecimal(total, 1, 2)}">$0.00</span>
+                </div>
+            </footer>
+
+        </article>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module"
+        src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+        crossorigin="anonymous"></script>
+</body>
+</html>

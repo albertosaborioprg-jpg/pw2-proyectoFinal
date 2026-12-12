@@ -5,16 +5,18 @@ INSERT INTO users (
     name,
     last_name,
     telephone,
+    address,
     type
 )
 VALUES (
            'john_doe',
            'john@gmail.com',
-           '1234',
+           '$2a$12$CdxKbiQ3GsCgt34LLsM8ZejgUFk47tVwDwLFtFqKT26mEo9abb2Jq',
            'John',
            'Doe',
            '8888-8888',
-           'CUSTOMER'
+           'Calle 17, Avenida 4 Bis, 20101',
+           'REGULAR'
        )
     ON DUPLICATE KEY UPDATE email = email;
 

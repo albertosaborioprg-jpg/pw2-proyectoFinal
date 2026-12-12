@@ -1,0 +1,84 @@
+package programacionweb2.proyectofinal.service;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import programacionweb2.proyectofinal.data.Cart;
+import programacionweb2.proyectofinal.data.Order;
+import programacionweb2.proyectofinal.data.OrderDetails;
+import programacionweb2.proyectofinal.data.Product;
+import programacionweb2.proyectofinal.exception.OrderException;
+import programacionweb2.proyectofinal.repository.CartRepository;
+import programacionweb2.proyectofinal.repository.OrderDetailsRepository;
+import programacionweb2.proyectofinal.repository.OrderRepository;
+import programacionweb2.proyectofinal.repository.ProductRepository;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Service
+public class CheckOutService {
+
+    private final CartRepository cartRepository;
+    private final ProductRepository productRepository;
+    private final OrderRepository orderRepository;
+    private final OrderDetailsRepository orderDetailsRepository;
+
+    public CheckOutService(CartRepository cartRepository, ProductRepository productRepository, OrderRepository orderRepository, OrderDetailsRepository orderDetailsRepository){
+        this.cartRepository= cartRepository;
+        this.productRepository= productRepository;
+        this.orderRepository= orderRepository;
+        this.orderDetailsRepository= orderDetailsRepository;
+    }
+
+    @Transactional
+    public void processCheckOut(Long userId, String shippingAddress) {
+
+        // ---------- 1. Leer carrito ----------
+        List<Cart> items = cartRepository.findByUserId(userId);
+        if (items.isEmpty()) {
+            throw new OrderException("Tu carrito está vacío.");
+        }
+
+        // ---------- 2. Validar stock de TODOS ----------
+        for (Cart ci : items) {
+            Product p = productRepository.findById(ci.getProductId())
+                    .orElseThrow(() -> new OrderException(
+                            "Producto no encontrado (id " + ci.getProductId() + ")."));
+
+            if (p.getStock() < ci.getQuantity()) {
+                throw new OrderException(
+                        "Stock insuficiente para '" + p.getName() + "'. " +
+                                "Disponible: " + p.getStock() +
+                                ", solicitado: " + ci.getQuantity() + ". Borra el producto de tu carrito o vuelve al menu principal para corregir la cantidad solicitada.");
+            }
+        }
+
+
+
+        // ---------- 3. Descontar stock + crear pedidos ----------
+
+        Order order = new Order();
+        order.setUserId(userId);
+        order.setStatus(Order.Status.NUEVO);
+        order.setShippingAddress(shippingAddress);
+        order.setCreatedAt(LocalDateTime.now());
+        order = orderRepository.save(order);
+
+        for (Cart ci : items) {
+
+            Product p = productRepository.findById(ci.getProductId()).orElseThrow();
+
+            OrderDetails orderDetails = new OrderDetails();
+            orderDetails.setOrderId(order.getId());
+            orderDetails.setProductId(p.getId());
+            orderDetails.setQuantity(ci.getQuantity());
+            orderDetails.setUnitPrice(p.getPrice());
+            orderDetailsRepository.save(orderDetails);
+
+        }
+
+        // ---------- 4. Vaciar carrito ----------
+        cartRepository.deleteByUserId(userId);
+    }
+
+}

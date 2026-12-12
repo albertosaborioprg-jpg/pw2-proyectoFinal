@@ -28,4 +28,10 @@ public interface CartRepository extends CrudRepository<Cart, Long> {
     List<Cart.CartItemDTO> findCartDetailsByUserId(Long userId);
 
     void deleteByProductIdAndUserId(Long productId, Long userId);
+
+    void deleteByUserId(Long userId);
+
+    List<Cart> findByUserId(Long userId);
+
+
 }

@@ -32,22 +32,97 @@
     <div class="product-grid">
 
 
-        <article class="product-card" th:each="prod : ${products}">
+<!--        <article class="product-card" th:each="prod : ${products}">-->
+<!--            <div class="thumb">-->
+<!--                <img th:src="${prod.thumbnailUrl}" alt="Imagen inventario">-->
+<!--            </div>-->
+<!--            <div class="body">-->
+<!--                <h2 class="title" th:text="${prod.name}">Balón de Fútbol Americano</h2>-->
+<!--                <p class="desc" th:text="${prod.description}">Balón clásico utilizado en partidos de fútbol americano.</p>-->
+<!--            </div>-->
+<!--            <div class="meta">-->
+<!--                <span class="price"><small>$</small><span th:text="${prod.price}">19.99</span></span>-->
+<!--                <span class="stock">Stock: <span th:text="${prod.stock}"></span></span>-->
+<!--            </div>-->
+<!--            <div class="actions">-->
+<!--                <button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" th:data-bs-target="'#' + ${prod.id}">🛒 Agregar al carrito</button>-->
+
+<!--                <dialog class="dialog dialog-slide-down" th:id="${prod.id}" th:aria-labelledby="'Label_' + ${prod.id}">-->
+<!--                    <div class="dialog-header">-->
+<!--                        <h1 class="dialog-title" th:id="'Label_' + ${prod.id}" th:text="${prod.name}"></h1>-->
+<!--                        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>-->
+<!--                    </div>-->
+
+<!--                    <div class="dialog-body">-->
+<!--                        <img th:src="${prod.imageUrl}" alt="Imagen inventario">-->
+<!--                        <p th:text="'Descripción: ' + ${prod.description}"></p>-->
+<!--                        <p th:text="'SKU: ' + ${prod.sku}"></p>-->
+<!--                        <p th:text="'Stock: ' + ${prod.stock}"></p>-->
+<!--                        <p th:text="'Precio: $' + ${prod.price}"></p>-->
+<!--                    </div>-->
+
+<!--                        <form th:action="@{/cart/add}" method="post">-->
+<!--                            <input type="hidden" name="productId" th:value="${prod.id}">-->
+<!--                    <div class="dialog-footer d-flex align-items-center gap-3">-->
+<!--                            <div class="d-flex align-items-center gap-2">-->
+<!--                                <span class="fw-bold">Cantidad:</span>-->
+<!--                                <div class="input-group" style="width: 130px;">-->
+<!--                                    <button class="btn btn-outline-secondary btn-restar" type="button">-</button>-->
+<!--                                    <input type="number" name="quantity" class="form-control text-center input-contador" value="1" min="1" th:max="${prod.stock}">-->
+<!--                                    <button class="btn btn-outline-secondary btn-sumar" type="button">+</button>-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+<!--                            <div class="ms-auto d-flex gap-2">-->
+<!--                                <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Cancelar</button>-->
+<!--                                <button type="submit" class="btn-solid theme-primary">🛒 Agregar al carrito</button>-->
+<!--                            </div>-->
+
+<!--                    </div>-->
+<!--                        </form>-->
+<!--                </dialog>-->
+<!--            </div>-->
+<!--        </article>-->
+
+
+        <article class="product-card"
+                 th:classappend="${prod.stock == 0} ? 'is-sold-out'"
+                 th:each="prod : ${products}">
+
             <div class="thumb">
                 <img th:src="${prod.thumbnailUrl}" alt="Imagen inventario">
+                <!-- Badge de AGOTADO sobre la imagen -->
+                <span th:if="${prod.stock == 0}" class="sold-out-badge">AGOTADO</span>
             </div>
+
             <div class="body">
                 <h2 class="title" th:text="${prod.name}">Balón de Fútbol Americano</h2>
                 <p class="desc" th:text="${prod.description}">Balón clásico utilizado en partidos de fútbol americano.</p>
             </div>
+
             <div class="meta">
                 <span class="price"><small>$</small><span th:text="${prod.price}">19.99</span></span>
-                <span class="stock">Stock: <span th:text="${prod.stock}"></span></span>
+                <span class="stock"
+                      th:classappend="${prod.stock == 0} ? 'stock-empty' : (${prod.stock < 5} ? 'stock-low' : '')"
+                      th:text="${prod.stock == 0} ? 'Agotado' : 'Stock: ' + ${prod.stock}">
+            Stock: 10
+        </span>
             </div>
-            <div class="actions">
-                <button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" th:data-bs-target="'#' + ${prod.id}">🛒 Agregar al carrito</button>
 
-                <dialog class="dialog dialog-slide-down" th:id="${prod.id}" th:aria-labelledby="'Label_' + ${prod.id}">
+            <div class="actions">
+                <button type="button"
+                        class="btn-solid theme-primary"
+                        data-bs-toggle="dialog"
+                        th:data-bs-target="'#' + ${prod.id}"
+                        th:disabled="${prod.stock == 0}"
+                        th:text="${prod.stock == 0} ? 'Sin stock' : '🛒 Agregar al carrito'">
+                    🛒 Agregar al carrito
+                </button>
+
+                <!-- El diálogo se puede seguir abriendo por si quieres que vean detalles,
+                     pero el submit también debe quedar bloqueado -->
+                <dialog class="dialog dialog-slide-down" th:id="${prod.id}"
+                        th:aria-labelledby="'Label_' + ${prod.id}">
                     <div class="dialog-header">
                         <h1 class="dialog-title" th:id="'Label_' + ${prod.id}" th:text="${prod.name}"></h1>
                         <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
@@ -61,33 +136,36 @@
                         <p th:text="'Precio: $' + ${prod.price}"></p>
                     </div>
 
-                        <form th:action="@{/cart/add}" method="post">
-                            <input type="hidden" name="productId" th:value="${prod.id}">
-                    <div class="dialog-footer d-flex align-items-center gap-3">
+                    <form th:action="@{/cart/add}" method="post">
+                        <input type="hidden" name="productId" th:value="${prod.id}">
+                        <div class="dialog-footer d-flex align-items-center gap-3">
                             <div class="d-flex align-items-center gap-2">
                                 <span class="fw-bold">Cantidad:</span>
                                 <div class="input-group" style="width: 130px;">
                                     <button class="btn btn-outline-secondary btn-restar" type="button">-</button>
-                                    <input type="number" name="quantity" class="form-control text-center input-contador" value="1" min="1" th:max="${prod.stock}">
+                                    <input type="number" name="quantity"
+                                           class="form-control text-center input-contador"
+                                           value="1" min="1"
+                                           th:max="${prod.stock}"
+                                           th:disabled="${prod.stock == 0}">
                                     <button class="btn btn-outline-secondary btn-sumar" type="button">+</button>
                                 </div>
                             </div>
 
                             <div class="ms-auto d-flex gap-2">
                                 <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Cancelar</button>
-                                <button type="submit" class="btn-solid theme-primary">🛒 Agregar al carrito</button>
+                                <button type="submit"
+                                        class="btn-solid theme-primary"
+                                        th:disabled="${prod.stock == 0}"
+                                        th:text="${prod.stock == 0} ? 'Sin stock' : '🛒 Agregar al carrito'">
+                                    🛒 Agregar al carrito
+                                </button>
                             </div>
-
-                    </div>
-                        </form>
+                        </div>
+                    </form>
                 </dialog>
             </div>
         </article>
-
-
-
-
-
 
 
 

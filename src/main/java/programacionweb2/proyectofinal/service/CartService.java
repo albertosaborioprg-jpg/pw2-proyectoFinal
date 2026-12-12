@@ -52,7 +52,6 @@ public class CartService {
     public double calculateCartTotal(List<Cart.CartItemDTO> cartItems) {
         double total = 0.0;
         for (Cart.CartItemDTO item : cartItems) {
-            // Acceso directo a los métodos del record (sin "get")
             total += item.price() * item.quantity();
         }
         return total;
