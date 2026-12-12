@@ -17,7 +17,17 @@ VALUES (
            '8888-8888',
            'Calle 17, Avenida 4 Bis, 20101',
            'REGULAR'
-       )
+       ),
+    (   'bto',
+        'bto@gmail.com',
+        '$2a$12$UhtfFfAU23b9e5c1tE64RusL1BMB8YWip9JdWIUwt.RAwrSpwYJtq',
+        'Alberto',
+        'Saborio',
+        '84041817',
+        'Calle 17, Avenida 4 Bis, 20101',
+        'ADMIN'
+
+)
     ON DUPLICATE KEY UPDATE email = email;
 
 INSERT INTO products (name, sku, description, image_url, price, stock, thumbnail_url, dimensions) VALUES

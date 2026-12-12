@@ -2,6 +2,7 @@ package programacionweb2.proyectofinal.repository;
 
 import org.springframework.data.jdbc.repository.query.Query;
 import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import programacionweb2.proyectofinal.data.Order;
 import programacionweb2.proyectofinal.dto.OrderHistoryRowDTO;
@@ -31,6 +32,5 @@ public interface OrderRepository extends CrudRepository<Order, Long> {
         ORDER BY o.created_at DESC
     """)
     List<OrderHistoryRowDTO> findHistoryByUserId(Long userId);
-
 
 }

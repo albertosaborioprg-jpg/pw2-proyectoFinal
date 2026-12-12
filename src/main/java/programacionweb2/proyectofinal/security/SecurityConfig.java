@@ -2,6 +2,7 @@ package programacionweb2.proyectofinal.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -13,6 +14,7 @@ import programacionweb2.proyectofinal.service.UserService;
 
 
 @Configuration
+@EnableMethodSecurity
 public class SecurityConfig { // En esta clase se escriben reglas de seguridad
     @Bean //Create ONE of these objects for the whole application and give it to whoever asks for it.
     // The object returned by this method should be stored in the Spring container
@@ -41,10 +43,10 @@ public class SecurityConfig { // En esta clase se escriben reglas de seguridad
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSec) {
         httpSec
                 .csrf(
-                        csrf -> csrf.ignoringRequestMatchers("/api/**")
+                        csrf -> csrf.ignoringRequestMatchers("/api/**", "/admin/api/**")
                 )
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/api/**", "/", "/css/**", "/js/**", "/imagenes/**").permitAll()
+                        .requestMatchers("/api/**", "/admin/api/**", "/", "/css/**", "/js/**", "/imagenes/**").permitAll()
                         .requestMatchers("/admin/**" ).hasRole("ADMIN")
                         .anyRequest().hasAnyRole("REGULAR", "ADMIN")
                 )

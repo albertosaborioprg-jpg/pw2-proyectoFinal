@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambiar status de pedido - SportShop</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+          crossorigin="anonymous">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <script th:src="@{/js/admindash.js}" defer></script>
+
+
+</head>
+<body>
+
+<div th:replace="fragments/navbar"></div>
+
+<main class="admin-page">
+
+    <h1 class="admin-title">Cambiar status de pedido</h1>
+
+    <form id="orderSearchForm" class="row g-2 align-items-end">
+
+        <div class="col-12 col-sm">
+            <label for="orderId" class="form-label">
+                Ingrese el ID del pedido que desee modificar
+            </label>
+            <input type="number"
+                   class="form-control"
+                   id="orderId"
+                   name="orderId"
+                   min="1"
+                   placeholder="Ej: 1001"
+                   required>
+        </div>
+
+        <div class="col-12 col-sm-auto">
+            <button type="submit" class="btn btn-primary w-100">
+                Buscar pedido
+            </button>
+        </div>
+
+    </form>
+
+    <div id="orderResult" class="mt-4"></div>
+
+</main>
+
+<script type="module"
+        src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+        crossorigin="anonymous"></script>
+
+</body>
+</html>

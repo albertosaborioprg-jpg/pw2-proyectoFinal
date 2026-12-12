@@ -35,6 +35,16 @@
 
                 <ul class="nav navbar-nav ms-auto d-flex flex-row align-items-center gap-5">
 
+                    <li class="nav-item" th:if="${user.type.name() == 'ADMIN'}">
+                        <form th:action="@{/admin/orders}" method="get">
+                            <button type="submit"
+                                    class="d-inline-flex align-items-center gap-2 bg-transparent border-0">
+                                🛠️
+                                <span>Panel Admin</span>
+                            </button>
+                        </form>
+                    </li>
+
                     <!-- Botón Productos -->
                     <li class="nav-item">
                         <form th:action="@{/user/home}" method="get">
@@ -91,6 +101,13 @@
                             </div>
 
                             <hr class="menu-divider">
+
+                            <form th:if="${user.type.name() == 'ADMIN'}"
+                                  th:action="@{/admin/orders}" method="get">
+                                <button class="menu-item" type="submit">
+                                    🛠️ Panel de Administrador
+                                </button>
+                            </form>
 
                             <form th:action="@{/user/home}" method="get">
                                 <button class="menu-item" type="submit">

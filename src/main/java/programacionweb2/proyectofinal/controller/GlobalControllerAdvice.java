@@ -11,7 +11,8 @@ import programacionweb2.proyectofinal.service.CartService;
         assignableTypes = {
                 UserHomeController.class,
                 UserCartController.class,
-                UserHistoryController.class
+                UserHistoryController.class,
+                AdminController.class
         }
 )
 public class GlobalControllerAdvice {

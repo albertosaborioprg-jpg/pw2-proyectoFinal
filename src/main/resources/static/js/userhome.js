@@ -1,3 +1,7 @@
+import { Toast } from 'https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js';
+
+
+
 document.addEventListener('click', function(e) {
     // Botón Sumar
     if (e.target.classList.contains('btn-sumar')) {
@@ -25,12 +29,13 @@ document.addEventListener('click', function(e) {
 });
 
 
-document.addEventListener("DOMContentLoaded", function() {
-    var toastEl = document.getElementById('cartToast');
+document.addEventListener("DOMContentLoaded", () => {
+    const toastEl = document.getElementById('cartToast');
 
     if (toastEl) {
-        var toast = new bootstrap.Toast(toastEl, {
-            delay: 5000 // It will hide automatically after 4 seconds
+        const toast = Toast.getOrCreateInstance(toastEl, {
+            delay: 5000,
+            autohide: true
         });
         console.log("Toast desplegado");
         toast.show();
