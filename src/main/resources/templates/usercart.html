@@ -26,7 +26,7 @@
     </div>
 
     <!-- CASO 1: Carrito Vacío -->
-    <div th:if="${#lists.isEmpty(cartItems)}" class="cart-empty-state">
+    <div th:if="${cart.items.isEmpty()}" class="cart-empty-state">
         <div class="cart-empty-icon">🛒</div>
         <h4>Tu carrito está vacío</h4>
         <p>¡Parece que aún no has agregado nada a tu carrito!</p>
@@ -34,13 +34,13 @@
     </div>
 
     <!-- CASO 2: Carrito con Productos -->
-    <div th:if="${!#lists.isEmpty(cartItems)}" class="row g-4">
+    <div th:if="${!cart.items.isEmpty()}" class="row g-4">
 
         <!-- Lista de Productos (Izquierda) -->
         <div class="col-lg-8">
             <div class="cart-items-wrapper">
                 <!-- Iteración de Productos -->
-                <div class="cart-item-row" th:each="item : ${cartItems}">
+                <div class="cart-item-row" th:each="item : ${cart.items}">
                     <!-- Imagen -->
                     <img th:src="${item.imageUrl}" th:alt="${item.productName}" class="cart-item-img">
 
@@ -64,7 +64,7 @@
                     <!-- Subtotal -->
                     <div class="cart-item-subtotal">
                         <span class="text-muted d-block d-md-none small">Subtotal:</span>
-                        <span th:text="'$' + ${#numbers.formatDecimal(item.price * item.quantity, 1, 2)}">$19.99</span>
+                        <span th:text="'$' + ${#numbers.formatDecimal(item.total(), 1, 2)}">$19.99</span>
                     </div>
 
                     <!-- Botón Eliminar -->
@@ -87,7 +87,7 @@
 
                 <div class="cart-summary-row">
                     <span>Subtotal</span>
-                    <span th:text="'$' + ${#numbers.formatDecimal(total, 1, 2)}">$0.00</span>
+                    <span th:text="'$' + ${#numbers.formatDecimal(cart.total(), 1, 2)}">$0.00</span>
                 </div>
 
                 <div class="cart-summary-row">
@@ -97,7 +97,7 @@
 
                 <div class="cart-summary-total">
                     <span>Total</span>
-                    <span th:text="'$' + ${#numbers.formatDecimal(total, 1, 2)}">$0.00</span>
+                    <span th:text="'$' + ${#numbers.formatDecimal(cart.total(), 1, 2)}">$0.00</span>
                 </div>
 
                 <div class="mb-3 mt-3">

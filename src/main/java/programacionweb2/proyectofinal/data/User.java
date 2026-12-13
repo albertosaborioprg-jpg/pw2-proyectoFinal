@@ -16,8 +16,8 @@ import java.util.List;
 @Data
 // @Data le dice a Lombok: "Genera automáticamente los getters, setters, toString, equals
 // y hashCode para todos los atributos de esta clase".
-@Table("users") // Esta clase Java corresponde a esta tabla de la base de datos.
-public class User implements UserDetails { // Un objeto User de mi aplicación también puede ser tratado como un usuario de seguridad
+@Table("users")
+public class User implements UserDetails { //clase User será utilizada como usuario autenticado (@AuthenticationPrincipal User user)
     @Id
     private Long id;
     private String username;
@@ -35,14 +35,20 @@ public class User implements UserDetails { // Un objeto User de mi aplicación t
 
 
 
+    /**
+     * Devuelve los roles del usuario en un formato compatible con Spring Security.
+     *
+     * Convierte el tipo de usuario almacenado en la aplicación (por ejemplo,
+     * ADMIN o CUSTOMER) en una autoridad con el prefijo {@code ROLE_} para
+     * que Spring Security pueda utilizarla durante la autenticación y la
+     * autorización de recursos.
+     *
+     * @return colección de autoridades asociadas al usuario autenticado.
+     */
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        // Este metodo toma el tipo de usuario (ADMIN, CUSTOMER, etc.), lo convierte en un rol
-        // que Spring Security entiende (ROLE_ADMIN, ROLE_CUSTOMER) y se lo entrega a Spring
-        // para que pueda decidir qué páginas y acciones puede usar cada usuario.
         return List.of(new SimpleGrantedAuthority("ROLE_" + type.name()));
     }
-
 
     public enum Type {
         ADMIN,

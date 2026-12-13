@@ -11,7 +11,7 @@ import programacionweb2.proyectofinal.service.CartService;
         assignableTypes = {
                 UserHomeController.class,
                 UserCartController.class,
-                UserHistoryController.class,
+                UserOrderController.class,
                 AdminController.class
         }
 )
@@ -26,15 +26,8 @@ public class GlobalControllerAdvice {
     @ModelAttribute
     public void addCommonAttributes( Model model, @AuthenticationPrincipal User user) {
 
-        if (user != null) {
-            model.addAttribute(
-                    "user",
-                    user);
-
-            model.addAttribute(
-                    "hasCartItems",
-                    cartService.userHasItemsInCart(
-                            user.getId()));
+        if (user != null) {model.addAttribute("user", user);
+            model.addAttribute("hasCartItems", cartService.userHasItemsInCart(user.getId()));
         }
     }
 }

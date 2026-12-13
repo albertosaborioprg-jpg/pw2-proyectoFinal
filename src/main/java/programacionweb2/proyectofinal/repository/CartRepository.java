@@ -4,7 +4,7 @@ import org.springframework.data.jdbc.repository.query.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 import programacionweb2.proyectofinal.data.Cart;
-import programacionweb2.proyectofinal.dto.CartItemDTO;
+import programacionweb2.proyectofinal.dto.CartItem;
 
 import java.util.List;
 import java.util.Optional;
@@ -16,6 +16,17 @@ public interface CartRepository extends CrudRepository<Cart, Long> {
 
     boolean existsByUserId(Long userId);
 
+
+    /**
+     * Obtiene el detalle de los productos contenidos en el carrito de un usuario.
+     *
+     * Realiza un JOIN entre las tablas cart y products para recuperar la
+     * información de cada producto, incluyendo identificador, nombre,
+     * imagen, precio y cantidad seleccionada.
+     *
+     * @param userId identificador del usuario propietario del carrito.
+     * @return lista de elementos del carrito representados mediante CartItemDTO.
+     */
     @Query("""
     SELECT p.id AS product_id, 
            p.name AS product_name, 
@@ -26,7 +37,7 @@ public interface CartRepository extends CrudRepository<Cart, Long> {
     JOIN products p ON c.product_id = p.id 
     WHERE c.user_id = :userId
     """)
-    List<CartItemDTO> findCartDetailsByUserId(Long userId);
+    List<CartItem> findCartDetailsByUserId(Long userId);
 
     void deleteByProductIdAndUserId(Long productId, Long userId);
 

@@ -30,6 +30,15 @@ public class CheckOutService {
         this.orderDetailsRepository= orderDetailsRepository;
     }
 
+
+    /**
+     * Procesa la compra de un usuario validando el stock disponible,
+     * creando el pedido y vaciando el carrito.
+     *
+     * @param userId identificador del usuario.
+     * @param shippingAddress dirección de envío del pedido.
+     * @throws CheckOutException si el carrito está vacío o existe un problema de stock.
+     */
     @Transactional
     public void processCheckOut(Long userId, String shippingAddress) {
 
@@ -39,12 +48,11 @@ public class CheckOutService {
             throw new CheckOutException("Tu carrito está vacío.");
         }
 
-        // ---------- 2. Validar stock de TODOS ----------
+        // ---------- 2. Validar stock ----------
         for (Cart ci : items) {
             Product p = productRepository.findById(ci.getProductId())
                     .orElseThrow(() -> new CheckOutException(
                             "Producto no encontrado (id " + ci.getProductId() + ")."));
-
             if (p.getStock() < ci.getQuantity()) {
                 throw new CheckOutException(
                         "Stock insuficiente para '" + p.getName() + "'. " +
@@ -53,10 +61,7 @@ public class CheckOutService {
             }
         }
 
-
-
-        // ---------- 3. Descontar stock + crear pedidos ----------
-
+        // ---------- 3. Ingresar informacion del pedido a tabla orders ----------
         Order order = new Order();
         order.setUserId(userId);
         order.setStatus(Order.Status.NUEVO);
@@ -64,27 +69,25 @@ public class CheckOutService {
         order.setCreatedAt(LocalDateTime.now());
         order = orderRepository.save(order);
 
+        // ---------- 4. Restar stock de tabla products ----------
         for (Cart ci : items) {
-
             int affected = productRepository.decrementStock(ci.getProductId(), ci.getQuantity());
             if (affected == 0) {
                 throw new CheckOutException(
                         "El stock de un producto cambió mientras procesábamos tu pedido. Intenta de nuevo.");
             }
 
+            // ---------- 5. Ingresar detalles del pedido a tabla order_details ----------
             Product p = productRepository.findById(ci.getProductId()).orElseThrow();
-
             OrderDetails orderDetails = new OrderDetails();
             orderDetails.setOrderId(order.getId());
             orderDetails.setProductId(p.getId());
             orderDetails.setQuantity(ci.getQuantity());
             orderDetails.setUnitPrice(p.getPrice());
             orderDetailsRepository.save(orderDetails);
-
         }
 
-        // ---------- 4. Vaciar carrito ----------
+        // ---------- 6. Vaciar carrito ----------
         cartRepository.deleteByUserId(userId);
     }
-
 }

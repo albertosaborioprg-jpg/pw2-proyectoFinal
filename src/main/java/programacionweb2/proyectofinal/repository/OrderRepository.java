@@ -2,7 +2,6 @@ package programacionweb2.proyectofinal.repository;
 
 import org.springframework.data.jdbc.repository.query.Query;
 import org.springframework.data.repository.CrudRepository;
-import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import programacionweb2.proyectofinal.data.Order;
 import programacionweb2.proyectofinal.dto.OrderHistoryRowDTO;
@@ -12,6 +11,14 @@ import java.util.List;
 @Repository
 public interface OrderRepository extends CrudRepository<Order, Long> {
 
+    /**
+     * Obtiene el historial de pedidos de un usuario junto con los
+     * productos asociados a cada pedido.
+     *
+     * @param userId identificador del usuario.
+     * @return lista de registros que contienen información del pedido
+     *         y de los productos incluidos en él.
+     */
     @Query("""
         SELECT
             o.id AS order_id,
@@ -31,6 +38,6 @@ public interface OrderRepository extends CrudRepository<Order, Long> {
         WHERE o.user_id = :userId
         ORDER BY o.created_at DESC
     """)
-    List<OrderHistoryRowDTO> findHistoryByUserId(Long userId);
+    List<OrderHistoryRowDTO> findOrdersByUserId(Long userId);
 
 }

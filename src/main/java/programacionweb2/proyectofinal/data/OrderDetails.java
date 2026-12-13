@@ -13,15 +13,11 @@ public class OrderDetails {
 
     @Id
     private Long id;
-
     @Column("order_id")
     private Long orderId;
-
     @Column("product_id")
     private Long productId;
-
     private Integer quantity;
-
     @Column("unit_price")
     private BigDecimal unitPrice;
 }

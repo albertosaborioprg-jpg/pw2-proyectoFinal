@@ -9,19 +9,13 @@ import programacionweb2.proyectofinal.service.ProductService;
 public class UserHomeController {
     private final ProductService productService;
 
-    public UserHomeController(
-            ProductService productService) {
-
+    public UserHomeController(ProductService productService) {
         this.productService = productService;
     }
 
     @GetMapping("/user/home")
     public String showUserHome(Model model){
-
-        model.addAttribute(
-                "products",
-                productService.getAllProducts());
-
+        model.addAttribute("products", productService.getAllProducts());
         return "userhome";
     }
 }
