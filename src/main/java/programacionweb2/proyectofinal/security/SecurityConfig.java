@@ -12,22 +12,40 @@ import org.springframework.security.web.SecurityFilterChain;
 import programacionweb2.proyectofinal.data.User;
 import programacionweb2.proyectofinal.service.UserService;
 
-//Esta clase contiene configuración para la aplicación
-//Crea 3 Beans y Spring los guarda en su contenedor interno
 
-// EnableMethodSecurity: Permite usar anotaciones como: @PreAuthorize("hasRole('ADMIN')")
+
+/**
+ * Clase de configuración de seguridad de la aplicación.
+ *
+ * Define los componentes necesarios para la autenticación y autorización
+ * de usuarios mediante Spring Security.
+ *
+ */
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
 
+
+    /**
+     * Crea el codificador de contraseñas utilizado por la aplicación.
+     *
+     * Se utiliza BCrypt para almacenar las contraseñas de forma segura,
+     * evitando que sean guardadas en texto plano en la base de datos.
+     *
+     * @return instancia de BCryptPasswordEncoder.
+     */
     @Bean
     public PasswordEncoder passwordEncoder(){
         return new BCryptPasswordEncoder();
     }
 
-    //UserDetailsService: interfaz de Spring. Busca usuario por username durante el login
-    // Al recibir el formulario de login Spring Security llama a UserDetailsService
-    //Busca usuario y contraseña usando passwordEncoder
+    /**
+     * Crea el UserDetailsService utilizado por Spring Security para
+     * localizar usuarios durante la autenticación.
+     *
+     * @param userService servicio de usuarios.
+     * @return instancia de UserDetailsService.
+     */
     @Bean
     public UserDetailsService userDetailsService(UserService userService) {
         return username -> {
@@ -39,6 +57,15 @@ public class SecurityConfig {
 
     }
 
+
+    /**
+     * Configura las reglas de autenticación y autorización de la aplicación,
+     * incluyendo login, logout, acceso público y rutas protegidas por roles.
+     *
+     * @param httpSec configuración de seguridad HTTP de Spring Security.
+     * @return cadena de filtros de seguridad configurada.
+     * @throws Exception si ocurre un error durante la configuración.
+     */
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSec) {
         httpSec

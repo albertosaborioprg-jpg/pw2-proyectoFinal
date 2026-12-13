@@ -42,13 +42,13 @@ public class CheckOutService {
     @Transactional
     public void processCheckOut(Long userId, String shippingAddress) {
 
-        // ---------- 1. Leer carrito ----------
+        // Verifica que el usuario tenga productos en el carrito antes de procesar la compra.
         List<Cart> items = cartRepository.findByUserId(userId);
         if (items.isEmpty()) {
             throw new CheckOutException("Tu carrito está vacío.");
         }
 
-        // ---------- 2. Validar stock ----------
+        // Verifica que todos los productos existan y tengan stock suficiente.
         for (Cart ci : items) {
             Product p = productRepository.findById(ci.getProductId())
                     .orElseThrow(() -> new CheckOutException(
@@ -61,7 +61,7 @@ public class CheckOutService {
             }
         }
 
-        // ---------- 3. Ingresar informacion del pedido a tabla orders ----------
+        // Crea y guarda la orden principal de la compra.
         Order order = new Order();
         order.setUserId(userId);
         order.setStatus(Order.Status.NUEVO);
@@ -69,7 +69,7 @@ public class CheckOutService {
         order.setCreatedAt(LocalDateTime.now());
         order = orderRepository.save(order);
 
-        // ---------- 4. Restar stock de tabla products ----------
+        // Descuenta el stock de cada producto y valida que la actualización sea exitosa.
         for (Cart ci : items) {
             int affected = productRepository.decrementStock(ci.getProductId(), ci.getQuantity());
             if (affected == 0) {
@@ -77,7 +77,7 @@ public class CheckOutService {
                         "El stock de un producto cambió mientras procesábamos tu pedido. Intenta de nuevo.");
             }
 
-            // ---------- 5. Ingresar detalles del pedido a tabla order_details ----------
+            // Registra los productos comprados en la tabla order_details.
             Product p = productRepository.findById(ci.getProductId()).orElseThrow();
             OrderDetails orderDetails = new OrderDetails();
             orderDetails.setOrderId(order.getId());
@@ -87,7 +87,7 @@ public class CheckOutService {
             orderDetailsRepository.save(orderDetails);
         }
 
-        // ---------- 6. Vaciar carrito ----------
+        // Elimina los productos del carrito
         cartRepository.deleteByUserId(userId);
     }
 }

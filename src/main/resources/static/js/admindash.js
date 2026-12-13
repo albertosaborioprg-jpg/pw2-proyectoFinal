@@ -37,7 +37,7 @@ async function fetchOrder(orderId) {
 }
 
 function displayOrder(order) {
-    // El DTO tiene `orderId`; dejamos fallback por compatibilidad
+
     const id = order.orderId ?? order.id;
     const status = (order.status || "NUEVO").toUpperCase();
     const statusLower = status.toLowerCase();
@@ -138,7 +138,7 @@ async function updateOrder(orderId) {
                 </div>
             </div>`;
 
-        // Refrescar el badge del header
+
         const badge = document.querySelector(".order-status");
         if (badge) {
             badge.textContent = updatedOrder.status;

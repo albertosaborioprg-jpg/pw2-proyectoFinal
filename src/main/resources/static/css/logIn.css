@@ -175,7 +175,6 @@ fieldset {
     }
 
     .card-body {
-        /* padding: 3rem; <- Eliminado porque ya se hereda de la regla base */
         display: flex;
         flex-direction: column;
     }

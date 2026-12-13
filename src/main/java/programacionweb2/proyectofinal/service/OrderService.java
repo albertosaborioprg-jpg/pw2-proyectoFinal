@@ -22,10 +22,6 @@ public class OrderService {
      * Obtiene el historial de pedidos de un usuario y agrupa los productos
      * pertenecientes a cada pedido.
      *
-     * La consulta devuelve una fila por producto. Este método transforma
-     * dichos registros en una lista de pedidos, donde cada OrderDTO contiene
-     * la información del pedido y la colección de productos asociados.
-     *
      * @param userId identificador del usuario.
      * @return lista de pedidos del usuario con sus respectivos productos.
      */
@@ -37,7 +33,7 @@ public class OrderService {
         for (OrderHistoryRowDTO row : rows) {
 
             OrderDTO order = orders.computeIfAbsent(row.orderId(), //¿Existe el pedido orderId() dentro de orders?
-                    id -> { //NO existe aun OrderDTO con ese id: Ejecuta este bloque, de lo contrario saltalo
+                    id -> { //NO existe aun OrderDTO con ese id: Ejecuta este bloque, de lo contrario lo salta
                         OrderDTO dto = new OrderDTO();
                         dto.setOrderId(row.orderId());
                         dto.setStatus(row.status());

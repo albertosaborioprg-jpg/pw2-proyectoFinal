@@ -13,11 +13,13 @@ import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
 
+/**
+ * Representa un usuario registrado en el sistema.
+ * Implementa UserDetails para la integración con Spring Security.
+ */
 @Data
-// @Data le dice a Lombok: "Genera automáticamente los getters, setters, toString, equals
-// y hashCode para todos los atributos de esta clase".
 @Table("users")
-public class User implements UserDetails { //clase User será utilizada como usuario autenticado (@AuthenticationPrincipal User user)
+public class User implements UserDetails {
     @Id
     private Long id;
     private String username;
@@ -39,7 +41,7 @@ public class User implements UserDetails { //clase User será utilizada como usu
      * Devuelve los roles del usuario en un formato compatible con Spring Security.
      *
      * Convierte el tipo de usuario almacenado en la aplicación (por ejemplo,
-     * ADMIN o CUSTOMER) en una autoridad con el prefijo {@code ROLE_} para
+     * ADMIN o CUSTOMER) en una autoridad con el prefijo ROLE_ para
      * que Spring Security pueda utilizarla durante la autenticación y la
      * autorización de recursos.
      *

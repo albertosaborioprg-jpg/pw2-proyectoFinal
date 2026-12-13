@@ -1,14 +1,12 @@
 <nav class="navbar md:navbar-expand bg-1 sticky-top" data-bs-theme="dark">
     <div class="container-fluid">
 
-        <!-- Logo + Nombre de la tienda -->
         <a class="navbar-brand d-inline-flex align-items-center gap-2"
            th:href="@{/user/home}">
             <img th:src="@{/imagenes/logo.jpg}" alt="SportShop Logo">
             <span class="navbar-brand-text">SportShop</span>
         </a>
 
-        <!-- Botón para móviles -->
         <button
                 class="btn-icon navbar-toggler"
                 type="button"
@@ -45,7 +43,6 @@
                         </form>
                     </li>
 
-                    <!-- Botón Productos -->
                     <li class="nav-item">
                         <form th:action="@{/user/home}" method="get">
                             <button type="submit"
@@ -56,7 +53,6 @@
                         </form>
                     </li>
 
-                    <!-- Botón: Mis Pedidos -->
                     <li class="nav-item">
                         <form th:action="@{/user/order}" method="get">
                             <button type="submit"
@@ -67,32 +63,30 @@
                         </form>
                     </li>
 
-                    <!-- Botón: Mi Carrito -->
                     <li class="nav-item">
                         <form th:action="@{/user/cart}" method="get">
                             <button type="submit"
                                     class="d-inline-flex align-items-center gap-2"
-                                    th:classappend="${hasCartItems} ? 'btn-solid theme-danger' : 'bg-transparent border-0'"
-                                    >
+                                    th:classappend="${hasCartItems} ? 'btn-solid theme-danger' : 'bg-transparent border-0'">
 
                                 🛒
                                 <span th:text="${hasCartItems} ? 'Mi Carrito: ¡Tiene productos!' : 'Mi carrito: está vacío'">
-                                Mi carrito: está vacío
-                            </span>
+                                    Mi carrito: está vacío
+                                </span>
                             </button>
                         </form>
                     </li>
 
-                    <!-- Avatar con menú desplegable -->
                     <li class="nav-item">
 
                         <span class="avatar"
                               data-bs-toggle="menu"
                               data-bs-placement="top-end md:right-start xl:bottom-start"
-                              aria-expanded="false" th:text="${#strings.toUpperCase(
-                 #strings.substring(user.name, 0, 1) +
-                 #strings.substring(user.lastname, 0, 1)
-               )}"></span>
+                              aria-expanded="false"
+                              th:text="${#strings.toUpperCase(
+                                  #strings.substring(user.name, 0, 1) +
+                                  #strings.substring(user.lastname, 0, 1)
+                              )}"></span>
 
                         <div class="menu">
 

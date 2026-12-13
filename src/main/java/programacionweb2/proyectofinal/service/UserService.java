@@ -15,7 +15,6 @@ public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    // Constructor injection of UserRepository
     public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
@@ -28,14 +27,14 @@ public class UserService {
         return userRepository.findByUsername(username.trim());
     }
 
-    //Este metodo no se usa en el proyecto, pero como es para crear usuario lo voy a dejar
+    //Este metodo no se usa en el proyecto ya que no agregue registro de usuarios
     public User createUser(User user) {
         user.setCreatedAt(LocalDateTime.now());
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         return userRepository.save(user);
     }
 
-    //Este metodo no se usa en el proyecto, pero como es para borrar usuario lo voy a dejar
+    //Este metodo no se usa en el proyecto ya que no agregue eliminacion de usuarios
     public void deleteUser(Long id) {
         userRepository.deleteById(id);
     }

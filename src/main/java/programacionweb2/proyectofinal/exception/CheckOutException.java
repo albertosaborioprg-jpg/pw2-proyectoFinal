@@ -1,8 +1,15 @@
 package programacionweb2.proyectofinal.exception;
 
-//RuntimeException: significa crear un tipo de excepcion propia en lugar de las que trae Java por default
-// Esto sirve porque asi se diferencia un error en el checkout de otro
+/**
+ * Excepción lanzada cuando ocurre un error durante el proceso de checkout.
+ */
 public class CheckOutException extends RuntimeException{
+
+    /**
+     * Crea una nueva excepción con el mensaje de error especificado.
+     *
+     * @param message mensaje descriptivo del error.
+     */
     public CheckOutException(String message) {
         super(message);
     }

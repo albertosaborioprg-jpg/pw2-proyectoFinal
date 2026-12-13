@@ -4,16 +4,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
-// Sirve para registrar vistas (páginas HTML).
-// Piensa en él como una agenda donde anotas: "Cuando alguien visite /, muestra logIn.html."
-
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import programacionweb2.proyectofinal.interceptor.TimingInterceptor;
-// Piensa en él como una lista de vigilantes que revisan las peticiones.
-// Sirve para registrar interceptores.
-// registry.addInterceptor(timingInterceptor);
-// Indica: "Spring, usa este interceptor cuando lleguen peticiones."
-
 
 
 /**
@@ -23,18 +15,16 @@ import programacionweb2.proyectofinal.interceptor.TimingInterceptor;
  * personalizadas y define componentes globales utilizados por
  * la aplicación, como controladores de vistas e interceptores.
  *
- * Además, implementa {@link WebMvcConfigurer} para personalizar
+ * Además, implementa WebMvcConfigurer para personalizar
  * el comportamiento de Spring MVC.
+ * Incluye metodos como:
+ * addViewControllers()
+ * addInterceptors()
+ * addCorsMappings()
  */
-@SpringBootApplication
-// Le dice a Spring Boot: Esta es la clase principal de la aplicación. Empieza a buscar componentes, configuraciones,
+@SpringBootApplication // Indica a Spring Boot que esta es la clase principal y empieza a buscar componentes, configuraciones,
 // controladores y arranca el servidor
 public class ProyectoFinalApplication implements WebMvcConfigurer {
-// WebMvcConfigurer: posibilidad de modificar la configuración web de Spring
-// Incluye metodos como:
-    //addViewControllers()
-    //addInterceptors()
-    //addCorsMappings()
 
     private final TimingInterceptor timingInterceptor;
 
@@ -47,9 +37,8 @@ public class ProyectoFinalApplication implements WebMvcConfigurer {
      *
      * Inicia Spring Boot, crea el contexto de la aplicación,
      * registra los componentes configurados y arranca el
-     * servidor web embebido.
+     * servidor web.
      *
-     * @param args argumentos recibidos desde la línea de comandos.
      */
     public static void main(String[] args) {
         SpringApplication.run(ProyectoFinalApplication.class, args);
@@ -61,10 +50,10 @@ public class ProyectoFinalApplication implements WebMvcConfigurer {
      * sin necesidad de implementar un controlador específico.
      *
      * En este caso, la URL raíz ("/") se asocia con la vista
-     * {@code logIn}.
+     *  logIn
      *
      * @param registry registro utilizado por Spring MVC para
-     *                 asociar URLs con vistas.
+     * asociar URLs con vistas.
      */
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {
@@ -75,11 +64,11 @@ public class ProyectoFinalApplication implements WebMvcConfigurer {
      * Registra los interceptores que se ejecutarán durante el
      * procesamiento de las peticiones HTTP.
      *
-     * En este caso, añade el interceptor {@link TimingInterceptor}
+     * En este caso, añade el interceptor TimingInterceptor
      * para medir y registrar el tiempo de ejecución de cada solicitud.
      *
      * @param registry registro utilizado por Spring MVC para administrar
-     *                 los interceptores de la aplicación.
+     * los interceptores de la aplicación.
      */
     @Override
     public void addInterceptors(InterceptorRegistry registry) {

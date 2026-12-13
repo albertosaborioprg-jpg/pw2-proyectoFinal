@@ -17,6 +17,16 @@ public class AdminAPIController {
         this.orderService = orderService;
     }
 
+    /**
+     * Busca una orden en la base de datos utilizando su identificador.
+     * Si la orden existe, se devuelve junto con un código HTTP 200.
+     * En caso contrario, se devuelve un código HTTP 404 indicando
+     * que el recurso solicitado no fue encontrado.
+     *
+     * @param id identificador de la orden.
+     * @return ResponseEntity que contiene la orden encontrada o una
+     *         respuesta de recurso no encontrado.
+     */
     @GetMapping("/{id}")
     public ResponseEntity<Order> getOrderById(@PathVariable Long id){
         Optional<Order> orderOpt = orderService.getOrderById(id);
